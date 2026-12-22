@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>گپ فیلم</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="screen" id="screen">
+    <div class="top-accent"></div>
+
+    <div class="center-box">
+      <div class="brand">
+        <img class="official-logo" src="logo.png" alt="گپ فیلم">
+      </div>
+
+      <!-- Loading State -->
+      <section class="panel" id="loading-panel">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="status-text" id="status-text">در حال اتصال به گپ فیلم...</p>
+        <p class="hint-text">لطفاً چند لحظه صبر کنید</p>
+      </section>
+
+      <!-- Error / Offline State -->
+      <section class="panel hidden" id="error-panel" role="alert">
+        <h2 class="error-title" id="error-title">اتصال به گپ فیلم برقرار نشد</h2>
+        <p class="error-desc" id="error-desc">لطفاً اتصال اینترنت تلویزیون را بررسی کنید و دوباره تلاش کنید.</p>
+        <div class="actions" id="actions">
+          <button type="button" class="tv-btn focused" id="btn-retry" data-action="retry">تلاش مجدد</button>
+          <button type="button" class="tv-btn" id="btn-direct" data-action="direct">ورود مستقیم</button>
+          <button type="button" class="tv-btn secondary" id="btn-exit" data-action="exit">خروج</button>
+        </div>
+        <p class="remote-hint">از کلیدهای جهت‌دار و OK ریموت کنترل استفاده کنید</p>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span>webOS TV App</span>
+      <span class="dot">•</span>
+      <span>tv.gapfilm.ir</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

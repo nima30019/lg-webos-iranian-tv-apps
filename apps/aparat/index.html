@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>آپارات</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="screen" id="screen">
+    <div class="top-accent"></div>
+
+    <div class="center-box">
+      <div class="brand">
+        <svg class="official-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 31.89" aria-label="آپارات">
+          <g transform="translate(-352.78 -155.363)">
+            <path fill="#FFF" d="M371.73 171.979c0 2.534-2.8 2.152-2.8 2.152h-11.104c-1.736 0-2.133-1.368-2.133-2.614v-1.84l-2.913 2.334v.65c0 3.16 1.578 4.3 5.1 4.3h12.273c2.371 0 4.485-1.62 4.485-3.939v-6.061l-2.908 2.745v2.273zM375.954 176.945h2.95v-13.592l-2.95 2.777v10.815zM382.218 175.26a2.625 2.625 0 0 1-2.959 2.893l1.9 2.851c1.078 0 4.023-.77 4.023-5.993v-8.307l-2.964 2.969v5.587zM389.966 176.945h4.845a3.533 3.533 0 0 0 2.913-1.288 4.202 4.202 0 0 0 .905-2.8v-5.458l-2.954 2.739v1.9c0 1.379-.498 2.068-1.494 2.068h-4.854s.033-1.4.033-2.194v-8.774l-2.955 2.777v7.552c0 2.319 1.187 3.478 3.561 3.478zM399.843 176.944h2.955v-13.746l-2.955 2.618v11.128zM401.205 159.236c-4.373 0-5.531 2.945-5.531 4.023l2.941 1.867c0-1.942.49-2.913 2.334-2.913h2.9l2.966-2.963-5.61-.014z"/>
+            <path fill="#FFF" d="M362.782 166.708h-7.113v2.95h9.89l-2.777-2.95zM395.436 181.869l2.479-2.334c-.028-.037-.047-.075-.075-.107a3.535 3.535 0 0 0-2.913-1.293h-8.121l3 2.8h4.151a1.82 1.82 0 0 1 1.48.929l-.001.005z"/>
+            <path fill="#FFF" d="M391.959 181.406h1.867c.521.032.991.32 1.256.77l-1.123 1.148-2-1.918zM424.674 156.309l-2.94-.779a4.938 4.938 0 0 0-6.04 3.505l-.733 2.768a15.12 15.12 0 0 1 9.713-5.494zM411.796 173.719l-.718 2.707a4.938 4.938 0 0 0 3.505 6.04l2.8.747a15.13 15.13 0 0 1-5.587-9.494zM439.13 160.145l-3.165-.835a15.123 15.123 0 0 1 5.788 10.129l.863-3.267a4.938 4.938 0 0 0-3.486-6.027zM428.963 186.289l3.011.8a4.938 4.938 0 0 0 6.039-3.507l.85-3.193a15.132 15.132 0 0 1-9.9 5.9z"/>
+            <path fill="#ED145B" d="M426.847 157.554c-7.639-.002-13.832 6.19-13.834 13.829v.004c.001 7.639 6.193 13.832 13.832 13.831h.002c7.638-.001 13.829-6.193 13.83-13.831 0-7.639-6.191-13.832-13.83-13.833m-7.833 6.901a3.952 3.952 0 1 1 7.764 1.496 3.952 3.952 0 0 1-7.766-1.494m5.748 11.952a3.95 3.95 0 0 1-4.627 3.133h-.001a3.953 3.953 0 0 1 1.495-7.761 3.954 3.954 0 0 1 3.133 4.628m1.678-3.198a1.757 1.757 0 1 1 .664-3.45 1.757 1.757 0 0 1-.664 3.45m8.239 5.108a3.952 3.952 0 1 1-7.76-1.496 3.952 3.952 0 0 1 7.76 1.493m-2.615-7.323a3.953 3.953 0 1 1 4.628-3.133 3.951 3.951 0 0 1-4.628 3.133c.001 0 0 0 0 0"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Loading State -->
+      <section class="panel" id="loading-panel">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="status-text" id="status-text">در حال اتصال به آپارات...</p>
+        <p class="hint-text">لطفاً چند لحظه صبر کنید</p>
+      </section>
+
+      <!-- Error / Offline State -->
+      <section class="panel hidden" id="error-panel" role="alert">
+        <h2 class="error-title" id="error-title">اتصال به آپارات برقرار نشد</h2>
+        <p class="error-desc" id="error-desc">لطفاً اتصال اینترنت تلویزیون را بررسی کنید و دوباره تلاش کنید.</p>
+        <div class="actions" id="actions">
+          <button type="button" class="tv-btn focused" id="btn-retry" data-action="retry">تلاش مجدد</button>
+          <button type="button" class="tv-btn" id="btn-direct" data-action="direct">ورود مستقیم</button>
+          <button type="button" class="tv-btn secondary" id="btn-exit" data-action="exit">خروج</button>
+        </div>
+        <p class="remote-hint">از کلیدهای جهت‌دار و OK ریموت کنترل استفاده کنید</p>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span>webOS TV App</span>
+      <span class="dot">•</span>
+      <span>tv.aparat.com</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

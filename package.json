@@ -1,0 +1,16 @@
+{
+  "name": "lg-webos-iranian-tv-apps",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LG webOS TV Hosted Web Apps (IPK) for Filimo, Aparat, GapFilm, and Telewebion",
+  "scripts": {
+    "pack:filimo": "ares-package apps/filimo -o releases",
+    "pack:aparat": "ares-package apps/aparat -o releases",
+    "pack:gapfilm": "ares-package apps/gapfilm -o releases",
+    "pack:telewebion": "ares-package apps/telewebion -o releases",
+    "pack:all": "npm run pack:filimo && npm run pack:aparat && npm run pack:gapfilm && npm run pack:telewebion"
+  },
+  "devDependencies": {
+    "@webos-tools/cli": "^3.2.6"
+  }
+}

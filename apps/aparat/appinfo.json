@@ -1,0 +1,20 @@
+{
+  "id": "com.aparat.tv.webos",
+  "version": "1.0.0",
+  "vendor": "Aparat WebOS Wrapper",
+  "type": "web",
+  "main": "index.html",
+  "title": "آپارات",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "iconColor": "#16171a",
+  "bgColor": "#16171a",
+  "splashBackground": "splash.png",
+  "resolution": "1920x1080",
+  "uiRevision": 2,
+  "disableBackHistoryAPI": true,
+  "handlesRelaunch": false,
+  "transparent": false,
+  "supportGIP": false,
+  "requiredACG": []
+}

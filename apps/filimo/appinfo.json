@@ -1,0 +1,20 @@
+{
+  "id": "com.filimo.tv.webos",
+  "version": "1.0.1",
+  "vendor": "Filimo WebOS Wrapper",
+  "type": "web",
+  "main": "index.html",
+  "title": "فیلیمو",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "iconColor": "#151515",
+  "bgColor": "#151515",
+  "splashBackground": "splash.png",
+  "resolution": "1920x1080",
+  "uiRevision": 2,
+  "disableBackHistoryAPI": true,
+  "handlesRelaunch": false,
+  "transparent": false,
+  "supportGIP": false,
+  "requiredACG": []
+}

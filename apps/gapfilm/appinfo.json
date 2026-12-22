@@ -1,0 +1,20 @@
+{
+  "id": "com.gapfilm.tv.webos",
+  "version": "1.0.1",
+  "vendor": "GapFilm WebOS Wrapper",
+  "type": "web",
+  "main": "index.html",
+  "title": "گپ فیلم",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "iconColor": "#1f1f1f",
+  "bgColor": "#1f1f1f",
+  "splashBackground": "splash.png",
+  "resolution": "1920x1080",
+  "uiRevision": 2,
+  "disableBackHistoryAPI": false,
+  "handlesRelaunch": false,
+  "transparent": false,
+  "supportGIP": false,
+  "requiredACG": []
+}

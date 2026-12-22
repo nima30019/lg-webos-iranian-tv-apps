@@ -1,0 +1,183 @@
+(function () {
+  'use strict';
+
+  var TARGET_URL = 'https://tv.aparat.com/';
+  var PROBE_URL = 'https://tv.aparat.com/favicon.ico';
+  var PROBE_TIMEOUT_MS = 12000;
+
+  var loadingPanel = document.getElementById('loading-panel');
+  var errorPanel = document.getElementById('error-panel');
+  var statusText = document.getElementById('status-text');
+  var errorTitle = document.getElementById('error-title');
+  var errorDesc = document.getElementById('error-desc');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.tv-btn'));
+
+  var focusedIndex = 0;
+  var isErrorVisible = false;
+  var navigating = false;
+
+  function exitApp() {
+    try {
+      if (window.PalmSystem && typeof window.PalmSystem.platformBack === 'function') {
+        window.PalmSystem.platformBack();
+        return;
+      }
+      if (window.webOS && typeof window.webOS.platformBack === 'function') {
+        window.webOS.platformBack();
+        return;
+      }
+    } catch (e) {
+      // Fallback below
+    }
+    window.close();
+  }
+
+  function updateFocus(nextIndex) {
+    if (!buttons.length) return;
+    if (nextIndex < 0) nextIndex = buttons.length - 1;
+    if (nextIndex >= buttons.length) nextIndex = 0;
+    focusedIndex = nextIndex;
+
+    for (var i = 0; i < buttons.length; i++) {
+      if (i === focusedIndex) {
+        buttons[i].classList.add('focused');
+      } else {
+        buttons[i].classList.remove('focused');
+      }
+    }
+  }
+
+  function showLoading(message) {
+    isErrorVisible = false;
+    statusText.textContent = message || 'در حال اتصال به آپارات...';
+    errorPanel.classList.add('hidden');
+    loadingPanel.classList.remove('hidden');
+  }
+
+  function showError(title, desc) {
+    navigating = false;
+    isErrorVisible = true;
+    errorTitle.textContent = title || 'اتصال به آپارات برقرار نشد';
+    errorDesc.textContent = desc || 'لطفاً اتصال اینترنت تلویزیون را بررسی کنید و دوباره تلاش کنید.';
+    loadingPanel.classList.add('hidden');
+    errorPanel.classList.remove('hidden');
+    updateFocus(0);
+  }
+
+  function goToAparat() {
+    if (navigating) return;
+    navigating = true;
+    showLoading('در حال ورود به آپارات...');
+    window.location.replace(TARGET_URL);
+  }
+
+  function checkAndLaunch() {
+    showLoading('در حال بررسی اتصال به آپارات...');
+
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      showError(
+        'اینترنت تلویزیون قطع است',
+        'تلویزیون به شبکه متصل نیست. لطفاً اتصال وای‌فای یا کابل شبکه را بررسی کنید.'
+      );
+      return;
+    }
+
+    var settled = false;
+
+    function succeed() {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      goToAparat();
+    }
+
+    function failNetwork() {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      showError(
+        'امکان برقراری ارتباط با آپارات وجود ندارد',
+        'اگر از VPN/DNS خاص استفاده می‌کنید یا اینترنت قطع است، تنظیمات شبکه را بررسی کنید یا «ورود مستقیم» را بزنید.'
+      );
+    }
+
+    var timer = window.setTimeout(function () {
+      if (settled) return;
+      settled = true;
+      showError(
+        'پاسخی از سرور آپارات دریافت نشد',
+        'سرعت اینترنت پایین است یا سرور موقتاً در دسترس نیست. می‌توانید دوباره تلاش کنید یا ورود مستقیم را بزنید.'
+      );
+    }, PROBE_TIMEOUT_MS);
+
+    if (typeof window.fetch === 'function') {
+      window.fetch(TARGET_URL, { mode: 'no-cors', cache: 'no-store' })
+        .then(succeed, failNetwork);
+    } else {
+      var img = new Image();
+      img.onload = succeed;
+      img.onerror = failNetwork;
+      img.src = PROBE_URL + '?t=' + Date.now();
+    }
+  }
+
+  function triggerAction(action) {
+    if (action === 'retry') {
+      checkAndLaunch();
+    } else if (action === 'direct') {
+      goToAparat();
+    } else if (action === 'exit') {
+      exitApp();
+    }
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    (function (idx) {
+      buttons[idx].addEventListener('mouseenter', function () {
+        updateFocus(idx);
+      });
+      buttons[idx].addEventListener('click', function () {
+        updateFocus(idx);
+        triggerAction(buttons[idx].getAttribute('data-action'));
+      });
+    })(i);
+  }
+
+  window.addEventListener('keydown', function (e) {
+    var code = e.keyCode || e.which;
+
+    if (code === 461 || code === 27 || code === 8) {
+      e.preventDefault();
+      exitApp();
+      return;
+    }
+
+    if (!isErrorVisible) {
+      return;
+    }
+
+    if (code === 37) {
+      e.preventDefault();
+      updateFocus(focusedIndex + 1);
+    } else if (code === 39) {
+      e.preventDefault();
+      updateFocus(focusedIndex - 1);
+    } else if (code === 38) {
+      e.preventDefault();
+      updateFocus(0);
+    } else if (code === 40) {
+      e.preventDefault();
+      updateFocus(buttons.length - 1);
+    } else if (code === 13) {
+      e.preventDefault();
+      var activeBtn = buttons[focusedIndex];
+      if (activeBtn) {
+        triggerAction(activeBtn.getAttribute('data-action'));
+      }
+    }
+  });
+
+  window.addEventListener('load', function () {
+    window.setTimeout(checkAndLaunch, 250);
+  });
+})();

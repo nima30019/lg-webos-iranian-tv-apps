@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>تلوبیون</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="screen" id="screen">
+    <div class="top-accent"></div>
+
+    <div class="center-box">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg class="official-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-label="تلوبیون">
+            <path d="M22.2689 6.03332C21.7107 5.89093 21.014 6.23166 20.8586 6.85432L19.1086 13.7373L17.5035 7.43653C17.4898 7.36377 17.431 7.16201 17.4229 7.15062C17.2946 6.81303 17.0643 6.52193 16.7628 6.3163C16.4613 6.11067 16.103 6.00031 15.7358 6C14.9614 6 14.2965 6.47372 14.0475 7.14948C14.0454 7.15475 14.0157 7.2426 14.0039 7.28218C14.0023 7.28873 13.9992 7.29543 13.9977 7.30183L12.3664 13.7531C12.3664 13.7531 10.6348 6.95669 10.6329 6.94815L10.6273 6.92551L10.6246 6.92209C10.5601 6.66222 10.4094 6.43075 10.1962 6.26405C9.98307 6.09735 9.71949 6.00487 9.44693 6.00114C9.44432 6.00114 9.44214 6 9.43939 6H7.5C7.85029 6.23366 8.04518 6.57438 8.12223 6.96822L8.49052 8.41045C8.49052 8.41045 10.5981 16.6758 10.6 16.6821C10.7099 17.0615 10.9428 17.3954 11.2635 17.6332C11.5842 17.871 11.9752 17.9998 12.3771 18C13.1897 18 13.8609 17.474 14.1084 16.7581L15.7345 10.3624C15.7345 10.3624 17.3222 16.6844 17.3433 16.6898C17.5678 17.4434 18.266 17.9997 19.1067 17.9997C19.5358 17.9994 19.9515 17.8527 20.2824 17.5847C20.6134 17.3166 20.839 16.944 20.9206 16.5306L23.2206 7.45034C23.3761 6.82769 22.8942 6.19236 22.2689 6.03332Z" fill="#ffffff"/>
+            <path d="M0 7.20589C0 7.93224 0.640748 8.41121 1.21654 8.41121H3.87151L3.87771 16.783C3.87591 16.9422 3.90686 17.1002 3.96877 17.2477C4.03068 17.3953 4.12232 17.5296 4.23837 17.6427C4.35443 17.7559 4.49261 17.8458 4.6449 17.9071C4.7972 17.9684 4.96059 18 5.12562 18C5.29064 18 5.45404 17.9684 5.60633 17.9071C5.75863 17.8458 5.8968 17.7559 6.01286 17.6427C6.12892 17.5296 6.22055 17.3953 6.28246 17.2477C6.34437 17.1002 6.37532 16.9422 6.37352 16.783L6.36732 8.41163H8.25L7.87146 6.94612C7.87146 6.94612 7.67096 5.96683 6.52116 6.00087C6.52116 6.00087 5.92101 6.00087 6.18396 6.00087H1.19513C0.619341 6.00058 0 6.50832 0 7.20589Z" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">تلوبیون</h1>
+          <span class="brand-sub">TELEWEBION</span>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <section class="panel" id="loading-panel">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="status-text" id="status-text">در حال اتصال به تلوبیون...</p>
+        <p class="hint-text">لطفاً چند لحظه صبر کنید</p>
+      </section>
+
+      <!-- Error / Offline State -->
+      <section class="panel hidden" id="error-panel" role="alert">
+        <h2 class="error-title" id="error-title">اتصال به تلوبیون برقرار نشد</h2>
+        <p class="error-desc" id="error-desc">لطفاً اتصال اینترنت تلویزیون را بررسی کنید و دوباره تلاش کنید.</p>
+        <div class="actions" id="actions">
+          <button type="button" class="tv-btn focused" id="btn-retry" data-action="retry">تلاش مجدد</button>
+          <button type="button" class="tv-btn" id="btn-direct" data-action="direct">ورود مستقیم</button>
+          <button type="button" class="tv-btn secondary" id="btn-exit" data-action="exit">خروج</button>
+        </div>
+        <p class="remote-hint">از کلیدهای جهت‌دار و OK ریموت کنترل استفاده کنید</p>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span>webOS TV App</span>
+      <span class="dot">•</span>
+      <span>telewebion.ir</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
